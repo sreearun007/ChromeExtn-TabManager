@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Vertical Tabs Enhanced - Full View</title>
+  <link rel="stylesheet" href="sidebar.css">
+  <style>
+    /* Overrides for full-tab view */
+    body {
+      height: 100vh;
+      background: #f4f4f4;
+    }
+    #header {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 20px;
+    }
+    #tabsWrapper {
+      padding: 20px;
+    }
+    #advancedFeatures {
+      padding: 20px;
+      background: #fdfdfd;
+      border-left: 1px solid #ddd;
+      flex: 0 0 320px; /* Fixed width for advanced features panel */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tab.selected {
+      background-color: #d4e8ff; /* Highlight color for selected tabs */
+      border-left-color: #4a90e2;
+    }
+    #mainContent {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="notification-bar" class="notification is-hidden">
+    <p>Searching page content may miss tabs in collapsed groups.</p>
+    <div class="notification-actions">
+      <label><input type="checkbox" id="dont-remind-again"> Don't remind me</label>
+      <button id="dismiss-notification">Dismiss</button>
+    </div>
+  </div>
+  <!-- Compact Header (Modern Style) -->
+  <header class="compact-header">
+    <div class="header-row">
+      <!-- Left: Title and Quick Actions -->
+      <div class="header-left">
+        <div class="app-title">📑 Tabs Enhanced</div>
+        <div class="quick-actions">
+          <!-- Modern UI removed -->
+        </div>
+      </div>
+      
+      <!-- Center: Search -->
+      <div class="header-center">
+        <div class="search-compact">
+          <input type="text" id="searchBar" placeholder="Search tabs...">
+          <label class="checkbox-search-inline">
+            <input type="checkbox" id="searchInContent">
+            <span>Page content</span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- Right: Controls -->
+      <div class="header-right">
+        <select id="groupSelect" class="select-compact">
+          <option value="chrome" selected>Groups</option>
+          <option value="site">Site</option>
+          <option value="window">Window</option>
+          <option value="time">Time</option>
+        </select>
+        <select id="sortSelect" class="select-compact">
+          <option value="default">Default</option>
+          <option value="title">A-Z</option>
+          <option value="date">Recent</option>
+        </select>
+        <button id="newGroupBtn" class="btn-primary-sm">+ Group</button>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Unified Control Bar -->
+  <div class="control-bar-container">
+    <div class="unified-control-bar">
+      <div class="tabs-stats">
+        <span class="stat-item"><strong><span id="visibleTabsCount">0</span></strong> visible</span>
+        <span class="stat-item"><span id="totalTabsStatus">0</span> total</span>
+        <span class="stat-separator">|</span>
+        <button class="stat-filter-btn" id="filter-active">
+          <span id="activeTabs">0</span> active
+        </button>
+        <button class="stat-filter-btn" id="filter-sleeping">
+          <span id="sleepingTabs">0</span> sleeping
+        </button>
+        <div id="duplicates-summary">
+          <button class="stat-filter-btn" id="filter-duplicates">
+            <span id="duplicateTabs">0</span> dupes
+          </button>
+        </div>
+        <span class="stat-item active-filter" id="activeFilterIndicator"></span>
+      </div>
+      <div class="control-actions">
+        <button id="closeDuplicatesBtn" class="btn-danger-xs">🗑️</button>
+        <button id="viewDensity" class="btn-icon-xs" title="Toggle Density">⚏</button>
+        <button id="selectAllBtn" class="btn-text-xs">Select All</button>
+        <button id="toggleAll" class="btn-secondary-sm">Collapse All</button>
+      </div>
+    </div>
+  </div>
+  
+  <div id="mainContent">
+    <div id="tabsWrapper">
+      <div id="pinnedTabsContainer"></div>
+      <div id="tabsContainer"></div>
+      <div id="noResults">No matching tabs</div>
+    </div>
+    <div id="advancedFeatures">
+      <div class="accordion">
+        <!-- Tab Summary removed - now in control bar -->
+        <div style="display: none;">
+          <span id="totalTabs">0</span>
+          <span id="activeTabs">0</span>
+          <span id="sleepingTabs">0</span>
+          <span id="duplicateTabs">0</span>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">Session Management</button>
+          <div class="accordion-content">
+            <div id="session-management">
+              <div class="session-input-group">
+                <input type="text" id="sessionNameInput" placeholder="New session name...">
+                <button id="saveSessionBtn">Save</button>
+              </div>
+              <div id="savedSessionsList">
+                <!-- Saved sessions will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-header">Bulk Actions</button>
+          <div class="accordion-content">
+            <div id="multiSelectActions">
+              <p><span id="selectedCount">0</span> tabs selected</p>
+              <div class="bulk-action-buttons">
+                <button id="selectAllBtn">Select All Visible</button>
+                <button id="moveSelectedBtn" disabled>Move Selected to Group</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sidebar.js"></script>
+  <script type="module" src="ui-enhancements.js"></script>
+
+  <!-- Context Menu for bulk actions -->
+  <div id="bulkActionsMenu" class="context-menu">
+        <!-- This will be populated by JS -->
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-dialog" class="modal-overlay is-hidden">
+    <div class="modal-content">
+      <h3>Confirm Close</h3>
+      <p>You are about to close the following <span id="confirm-count">0</span> tabs:</p>
+      <ul id="confirm-list"></ul>
+      <div class="modal-actions">
+        <button id="confirm-close-btn">Confirm Close</button>
+        <button id="cancel-close-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

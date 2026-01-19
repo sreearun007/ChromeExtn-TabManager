@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <!-- Set a fixed minimum width and use a fixed height -->
+  <meta name="viewport" content="width=370">
+  <title>Vertical Tabs Enhanced</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <!-- Fixed header area (search bar and controls) -->
+  <div id="notification-bar" class="notification is-hidden">
+    <p>Searching page content may miss tabs in collapsed groups.</p>
+    <div class="notification-actions">
+      <label><input type="checkbox" id="dont-remind-again"> Don't remind me</label>
+      <button id="dismiss-notification">Dismiss</button>
+    </div>
+  </div>
+  <div id="header">
+    <div id="searchContainer">
+      <input type="text" id="searchBar" placeholder="Search tabs...">
+      <button id="expandViewBtn" title="Open in a new tab">↗</button>
+    </div>
+    <div id="searchOptions">
+      <input type="checkbox" id="searchInContent">
+      <label for="searchInContent">Search in page content</label>
+    </div>
+    <div id="controlsRow">
+      <select id="sortSelect">
+        <option value="default">Default Order</option>
+        <option value="title">Title (A–Z)</option>
+        <option value="date">Date (Newest First)</option>
+      </select>
+      <select id="groupSelect">
+        <option value="chrome" selected>Chrome Groups</option>
+        <option value="site">Group by Site</option>
+        <option value="window">Group by Window</option>
+        <option value="time">Group by Time (Today/This Week/Earlier)</option>
+      </select>
+    </div>
+    <div id="headerButtons">
+      <button id="toggleAll">Collapse All</button>
+      <button id="newGroupBtn">New Group</button>
+    </div>
+  </div>
+  <!-- Scrollable tabs area -->
+  <div id="tabsWrapper">
+    <div id="pinnedTabsContainer"></div>
+    <div id="tabsContainer"></div>
+    <div id="noResults">No matching tabs</div>
+  </div>
+  <script type="module" src="sidebar.js"></script>
+
+  <!-- Context Menu for right-clicking a single tab -->
+  <div id="contextMenu" class="context-menu">
+    <div class="context-menu-item" id="moveToGroup">Move to group ▶</div>
+  </div>
+
+</body>
+</html>

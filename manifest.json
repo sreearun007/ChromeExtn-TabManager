@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Vertical Tabs Enhanced (Advanced Grouping)",
+  "version": "1.0",
+  "description": "Displays vertical tabs with enhanced grouping options along with fixed header, resizable popup, and auto-closing when a tab is activated.",
+  "permissions": ["tabs", "storage", "tabGroups", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "sidebar.html"
+  }
+}
